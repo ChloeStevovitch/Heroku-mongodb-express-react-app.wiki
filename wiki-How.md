@@ -1,6 +1,6 @@
 ## Ce projet s'inspire du site https://daveceddia.com/deploy-react-express-app-heroku/
 
-_Fonctionne sous windows _
+Fonctionne sous windows
 
 # Créer un projet rapidement : 
 
@@ -18,24 +18,18 @@ _Fonctionne sous windows _
 `const express = require('express');
 const path = require('path');
 const generatePassword = require('password-generator');
-
 const app = express();
-
 // Serve static files from the React app
 app.use(express.static(path.join(__dirname, 'client/build')));
-
 // Put all API endpoints under '/api'
 app.get('/api/passwords', (req, res) => {
   const count = 5;
-
   // Generate some passwords
   const passwords = Array.from(Array(count).keys()).map(i =>
     generatePassword(12, false)
   )
-
   // Return them as json
   res.json(passwords);
-
   console.log('Sent ${count} passwords');
 });
 
@@ -55,6 +49,7 @@ console.log('Password generator listening on ${port}');`
     "start": "node index.js",
     "heroku-postbuild": "cd client && npm install && npm run build"
   }`
+
 ## Créer l'app react : 
 `create-react-app client`
 
@@ -64,26 +59,21 @@ console.log('Password generator listening on ${port}');`
 ## Editer le app.js du dossier client : 
 `import React, { Component } from 'react';
 import './App.css';
-
 class App extends Component {
   // Initialize state
   state = { passwords: [] }
-
   // Fetch passwords after first mount
   componentDidMount() {
     this.getPasswords();
   }
-
   getPasswords = () => {
     // Get the passwords and store them in state
     fetch('/api/passwords')
       .then(res => res.json())
       .then(passwords => this.setState({ passwords }));
   }
-
   render() {
     const { passwords } = this.state;
-
     return (
       <div className="App">
         {/* Render the passwords if we have them */}
@@ -124,9 +114,7 @@ class App extends Component {
     );
   }
 }
-
 export default App;`
-
 
 ## Créer un dossier git et commiter : 
 `git init
