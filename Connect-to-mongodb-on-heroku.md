@@ -9,6 +9,8 @@ Then in index.js (the express server) I connected to it and put the json in the 
 var MongoClient = require('mongodb').MongoClient;
 let collection = []
 var url = properties.get('mongo.url');
+//Here I use a properties.ini file to hide my password mlab mongodb
+
 MongoClient.connect(url, function(err, db) {
     console.log("Connected correctly to server");
     if (err){console.log(err);}
@@ -23,10 +25,12 @@ app.get('/api/users', (req, res) => {
 
 I can fetch data from the front end :
 ```
-state = {users : []}
+  state = {users : []}
+
   componentDidMount() {
     this.getUsers();
   }
+
   getUsers = () => {
     fetch('/api/users')
       .then(res => res.json())
