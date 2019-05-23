@@ -1,1 +1,1 @@
-Welcome to the Heroku-express-react-app wiki!
+Please read the wiki if you want to create it by yourself
