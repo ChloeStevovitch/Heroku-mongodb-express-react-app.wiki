@@ -15,10 +15,11 @@ app.get('/api/users', (req, res) => {
   collection.find().toArray(function(err, docs) {
     res.json(docs)
   })
-});```
+});
+```
 
 I can fetch data from the front end :
-`state = {users : []}
+```state = {users : []}
   componentDidMount() {
     this.getUsers();
   }
@@ -26,9 +27,12 @@ I can fetch data from the front end :
     fetch('/api/users')
       .then(res => res.json())
       .then(users => this.setState({ users }))
-  }`
+  }```
 
 and access it like this in my render: 
-`{this.state.users.map((item) => <li id={item._id}>{item.username}</li>)}`
+```{this.state.users.map((item) =>
+ <li id={item._id}>
+{item.username}
+</li>)}```
 
 
