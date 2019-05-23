@@ -49,6 +49,13 @@ app.listen(port);
 console.log(`Password generator listening on ${port}`);
 ```
 
+
+# Créer à la racine du projet un fichier properties.ini et rajouter : 
+```
+mongo.url = <url de votre base de données>
+```
+
+
 # Editer le package du json du projet pour rajouter : 
 ```
 "scripts": {
